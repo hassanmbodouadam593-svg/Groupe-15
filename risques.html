@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risques - CloudEstim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>CloudEstim</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="charges.html">Charges et coûts</a>
+      <a href="risques.html" class="actif">Risques</a>
+      <a href="acceptation.html">Acceptation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Registre des risques</h2>
+      <p class="note">Criticité C = P × I (probabilité et impact notés de 1 à 5).
+      Seuils : 1 à 4 Faible, 5 à 9 Modéré, 10 à 16 Élevé, 17 à 25 Critique
+      (convention pédagogique du projet).</p>
+      <div class="resume-risques" id="resume"></div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Risque</th><th>P</th><th>I</th><th>C</th>
+              <th>Niveau</th><th>Mesure principale</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="registre"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ajouter un risque</h2>
+      <form id="form-risque" novalidate>
+        <label for="r-nom">Description du risque *</label>
+        <input type="text" id="r-nom">
+        <span class="erreur" id="erreur-r-nom"></span>
+
+        <div class="grille-champs">
+          <div>
+            <label for="r-p">Probabilité (1 à 5)</label>
+            <select id="r-p"></select>
+          </div>
+          <div>
+            <label for="r-i">Impact (1 à 5)</label>
+            <select id="r-i"></select>
+          </div>
+        </div>
+
+        <label for="r-mesure">Mesure de traitement *</label>
+        <input type="text" id="r-mesure">
+        <span class="erreur" id="erreur-r-mesure"></span>
+
+        <button type="submit">Ajouter au registre</button>
+        <button type="button" id="reset" class="secondaire">Rétablir le registre initial</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 - Groupe Projet Cloud - Université de Ngaoundéré</p>
+  </footer>
+
+  <script src="js/risques.js"></script>
+</body>
+</html>

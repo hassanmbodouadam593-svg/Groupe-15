@@ -1,0 +1,150 @@
+/* CloudEstim - feuille de style commune (responsive) */
+:root {
+  --bleu: #1d4ed8;
+  --bleu-fonce: #1e3a8a;
+  --fond: #f3f6fb;
+  --carte: #ffffff;
+  --texte: #1f2937;
+  --gris: #6b7280;
+  --bordure: #d1d5db;
+  --vert: #15803d;
+  --jaune: #b45309;
+  --orange: #c2410c;
+  --rouge: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--bleu-fonce);
+  color: #fff;
+  padding: 14px 20px;
+}
+header h1 { margin: 0 0 8px; font-size: 1.4rem; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.95rem;
+}
+nav a:hover, nav a.actif { background: var(--bleu); }
+
+main { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+
+section {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+section h2 { margin-top: 0; color: var(--bleu-fonce); font-size: 1.2rem; }
+
+.note { color: var(--gris); font-size: 0.9rem; }
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.carte-lien {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 14px;
+  background: #f9fafb;
+}
+.carte-lien:hover { border-color: var(--bleu); background: #eff6ff; }
+.carte-lien strong { color: var(--bleu); display: block; margin-bottom: 4px; }
+
+/* Formulaires */
+label { display: block; margin-top: 12px; font-weight: bold; }
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+input.invalide, textarea.invalide { border-color: var(--rouge); }
+
+button {
+  margin-top: 14px;
+  background: var(--bleu);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: var(--bleu-fonce); }
+button.secondaire { background: #6b7280; }
+
+.erreur { display: block; color: var(--rouge); font-size: 0.85rem; min-height: 1em; }
+.confirmation {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: var(--vert);
+  display: none;
+}
+.confirmation.visible { display: block; }
+
+/* Tableaux */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid var(--bordure); padding: 8px; text-align: left; font-size: 0.95rem; }
+th { background: #e8eefb; }
+td input, td select { min-width: 70px; }
+tr.total td { font-weight: bold; background: #f1f5f9; }
+tr.final td { font-weight: bold; background: #dbeafe; font-size: 1.05rem; }
+
+.grille-champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 14px;
+}
+
+/* Niveaux de risque */
+.niveau { font-weight: bold; padding: 3px 8px; border-radius: 12px; color: #fff; white-space: nowrap; }
+.niveau.faible { background: var(--vert); }
+.niveau.modere { background: var(--jaune); }
+.niveau.eleve { background: var(--orange); }
+.niveau.critique { background: var(--rouge); }
+
+.resume-risques { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.resume-risques span { padding: 6px 12px; border-radius: 8px; color: #fff; font-weight: bold; }
+
+/* Recette */
+.liste-criteres label { font-weight: normal; margin-top: 0; padding: 10px; border-bottom: 1px solid var(--bordure); display: flex; gap: 10px; align-items: flex-start; }
+.liste-criteres input { margin-top: 5px; }
+.decision { padding: 14px; border-radius: 8px; font-weight: bold; margin-top: 14px; }
+.decision.accepte { background: #dcfce7; color: var(--vert); }
+.decision.reserve { background: #fef3c7; color: var(--jaune); }
+.decision.refuse { background: #fee2e2; color: var(--rouge); }
+
+footer { text-align: center; color: var(--gris); padding: 20px; font-size: 0.9rem; }
+
+/* Petits écrans */
+@media (max-width: 600px) {
+  header h1 { font-size: 1.15rem; }
+  section { padding: 14px; }
+  th, td { font-size: 0.85rem; padding: 6px; }
+}

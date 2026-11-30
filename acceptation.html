@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceptation - CloudEstim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>CloudEstim</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="charges.html">Charges et coûts</a>
+      <a href="risques.html">Risques</a>
+      <a href="acceptation.html" class="actif">Acceptation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Recette : critères d'acceptation</h2>
+      <p class="note">Cochez chaque critère vérifié. La décision de recette est calculée
+      automatiquement. Les critères marqués « essentiel » sont bloquants.</p>
+      <div class="liste-criteres" id="criteres"></div>
+      <div id="compteur" class="note"></div>
+      <div id="decision" class="decision"></div>
+      <button type="button" id="reset" class="secondaire">Tout décocher</button>
+    </section>
+
+    <section>
+      <h2>Règles de décision</h2>
+      <ul>
+        <li><strong>Accepté</strong> : tous les critères sont satisfaits.</li>
+        <li><strong>Accepté sous réserve</strong> : les critères essentiels sont satisfaits, des anomalies mineures restent à corriger.</li>
+        <li><strong>Refusé</strong> : au moins un critère essentiel n'est pas satisfait.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 - Groupe Projet Cloud - Université de Ngaoundéré</p>
+  </footer>
+
+  <script src="js/acceptation.js"></script>
+</body>
+</html>

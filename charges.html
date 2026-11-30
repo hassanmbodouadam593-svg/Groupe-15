@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charges et coûts - CloudEstim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>CloudEstim</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="charges.html" class="actif">Charges et coûts</a>
+      <a href="risques.html">Risques</a>
+      <a href="acceptation.html">Acceptation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Estimation des charges (jours-personnes)</h2>
+      <p class="note">Modifiez les valeurs : les totaux se mettent à jour automatiquement.
+      Valeurs initiales issues du cahier des charges (1 JP = 8 heures).</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Activité</th><th>Charge (JP)</th></tr>
+          </thead>
+          <tbody id="taches"></tbody>
+          <tfoot>
+            <tr class="total"><td>Total de base</td><td id="total-base">0</td></tr>
+            <tr class="total"><td>Marge de sécurité</td><td id="marge-jp">0</td></tr>
+            <tr class="final"><td>Charge prévisionnelle</td><td id="charge-prev">0</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="grille-champs">
+        <div>
+          <label for="marge">Marge de sécurité (%)</label>
+          <input type="number" id="marge" value="10" min="0" step="1">
+        </div>
+        <div>
+          <label for="tarif">Tarif par JP (FCFA)</label>
+          <input type="number" id="tarif" value="15000" min="0" step="500">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Coûts d'exploitation mensuels (hypothèses fictives)</h2>
+      <div class="grille-champs">
+        <div>
+          <label for="hebergement">Hébergement (FCFA/mois)</label>
+          <input type="number" id="hebergement" value="5000" min="0" step="500">
+        </div>
+        <div>
+          <label for="stockage">Stockage (FCFA/mois)</label>
+          <input type="number" id="stockage" value="2000" min="0" step="500">
+        </div>
+        <div>
+          <label for="sauvegarde">Sauvegarde (FCFA/mois)</label>
+          <input type="number" id="sauvegarde" value="2000" min="0" step="500">
+        </div>
+        <div>
+          <label for="transfert">Transfert (FCFA/mois)</label>
+          <input type="number" id="transfert" value="1000" min="0" step="500">
+        </div>
+        <div>
+          <label for="mois">Nombre de mois</label>
+          <input type="number" id="mois" value="12" min="1" step="1">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Budget prévisionnel</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td>Travail initial (charge × tarif)</td><td id="cout-travail">0</td></tr>
+            <tr><td>Total mensuel d'exploitation</td><td id="cout-mensuel">0</td></tr>
+            <tr><td>Exploitation sur la période</td><td id="cout-exploitation">0</td></tr>
+            <tr class="final"><td>Total première année</td><td id="cout-total">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Simulation pédagogique : les montants ne sont pas des prix officiels d'un fournisseur Cloud.
+      Le travail initial n'est compté qu'une seule fois.</p>
+      <button type="button" id="reset" class="secondaire">Rétablir les valeurs du cahier des charges</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 - Groupe Projet Cloud - Université de Ngaoundéré</p>
+  </footer>
+
+  <script src="js/charges.js"></script>
+</body>
+</html>

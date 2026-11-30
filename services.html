@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - CloudEstim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>CloudEstim</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html" class="actif">Services</a>
+      <a href="charges.html">Charges et coûts</a>
+      <a href="risques.html">Risques</a>
+      <a href="acceptation.html">Acceptation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Nos services</h2>
+      <ul>
+        <li>Estimation des charges et des coûts d'un projet Cloud</li>
+        <li>Analyse et évaluation des risques (C = P × I)</li>
+        <li>Définition des critères d'acceptation et décision de recette</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Demande d'information</h2>
+      <p class="note"><em>Formulaire de démonstration : aucune donnée n'est envoyée ni
+      enregistrée. Utilisez des données fictives.</em></p>
+
+      <form id="formulaire" novalidate>
+        <label for="nom">Nom *</label>
+        <input type="text" id="nom" name="nom">
+        <span class="erreur" id="erreur-nom"></span>
+
+        <label for="email">E-mail *</label>
+        <input type="text" id="email" name="email">
+        <span class="erreur" id="erreur-email"></span>
+
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+        <span class="erreur" id="erreur-message"></span>
+
+        <button type="submit">Envoyer</button>
+      </form>
+
+      <p id="confirmation" class="confirmation" role="status"></p>
+    </section>
+
+    <p><a href="index.html">← Retour à l'accueil</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 - Groupe Projet Cloud - Université de Ngaoundéré</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
